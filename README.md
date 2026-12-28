@@ -93,4 +93,4 @@ Users should be able to share the screen:
 
 ## Experimental Feature: Video Slideshow
 #### RP: https://github.com/Godsgiven/happybirthday/pull/1
-https://github.com/user-attachments/assets/f6af63dc-88e8-4686-8ea6-97a82e23017e![slideshow](https://github.com/Godsgiven/happybirthday/pull/1)
+https://github.com/user-attachments/assets/f6af63dc-88e8-4686-8ea6-97a82e23017e
