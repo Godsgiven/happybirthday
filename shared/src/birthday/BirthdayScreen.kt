@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -19,8 +20,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.layer.drawLayer
 import androidx.compose.ui.graphics.rememberGraphicsLayer
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.tooling.preview.Preview
@@ -70,9 +73,12 @@ internal fun BirthdayScreen(
     onBack: () -> Unit = {},
 ) {
     val birthdayScene = rememberSaveable { BirthdayScene.entries.random() }
-    val age = ageOn(pickerDate(birthday), Clock.System.todayIn(TimeZone.currentSystemDefault()))
+    val age = ageOn(
+        pickerDate(birthday),
+        Clock.System.todayIn(TimeZone.currentSystemDefault())
+    )
     val layer = rememberGraphicsLayer()
-    // val share = rememberShareAction(layer)
+     val share = rememberShareAction(layer)
     BoxWithConstraints(
         Modifier
             .fillMaxSize()
@@ -89,7 +95,15 @@ internal fun BirthdayScreen(
         // The center of the badge lies on the centerline of the ring at 45 degrees.
         val diagonal = (diameter - stroke) / (2f * sqrt(2f))
 
-        Box(contentAlignment = Alignment.BottomCenter) {
+        // Keep the original portrait composition on wide windows. Crop the sides on tall phones.
+        Box(
+            Modifier.widthIn(max = maxHeight * (375f / 667)).fillMaxSize()
+                .drawWithContent {
+                    layer.record { this@drawWithContent.drawContent() }
+                    drawLayer(layer)
+                }.background(birthdayScene.background),
+            contentAlignment = Alignment.BottomCenter,
+        ) {
             BirthdayFaceImage(
                 image,
                 birthdayScene,
@@ -119,7 +133,11 @@ internal fun BirthdayScreen(
                 .align(Alignment.TopStart)
                 .padding(start = 4.dp, top = topPadding + 4.dp),
         ) {
-            Icon(painterResource(Res.drawable.back), stringResource(Res.string.back), tint = Navy)
+            Icon(
+                painterResource(Res.drawable.back),
+                stringResource(Res.string.back),
+                tint = Navy
+            )
         }
         // The GB image shouldn't overlap camera button.
         IconButton(
@@ -141,11 +159,7 @@ internal fun BirthdayScreen(
             )
         }
 
-        Column(
-            modifier = Modifier
-                .align(Alignment.BottomCenter),
-        ) {
-
+        Column(modifier = Modifier.align(Alignment.BottomCenter)) {
             Image(
                 painterResource(Res.drawable.nanit),
                 stringResource(Res.string.nanit_logo),
@@ -158,7 +172,7 @@ internal fun BirthdayScreen(
                     .padding(bottom = 53.dp),
                 enabled = !changingPhoto,
                 image = Res.drawable.share,
-                onClick = {},
+                onClick = share,
             )
         }
     }

@@ -68,3 +68,9 @@ Users should be able to change picture:
    - c. After the picture was chosen it should replace the default picture.
 Assumption: For item b, the existing EditPhotoDialog was reused because no specific design was provided.
 In a real-world project, I would request clarification or updated design specifications before proceeding.
+
+#### 5. Step: Share
+Users should be able to share the screen:
+   - a. Add the “Share the news” button.
+   - b. Pushing the button will open the share menu.
+   - c. The shared image should not include the share button, the camera icon or the close button.

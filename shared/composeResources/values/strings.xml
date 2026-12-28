@@ -29,12 +29,16 @@
     </plurals>
     <string name="share_the_news">Share the news</string>
 
+    <!-- Suggested filename without the extension. Use only characters valid in a filename. -->
+    <string name="birthday_card_filename">birthday</string>
+
     <string name="error_load_details">Couldn’t load the birthday details.</string>
     <string name="error_load_picture">Couldn’t load the face picture.</string>
     <string name="error_save_details">Couldn’t save the birthday details.</string>
     <string name="error_open_picture">Couldn’t open that picture. Try another image.</string>
     <string name="error_take_photo">Couldn’t take a photo. Check camera access and try again.</string>
     <string name="error_remove_picture">Couldn’t remove the face picture.</string>
+    <string name="error_share_picture">Couldn’t share the birthday picture. Please try again.</string>
 
     <string name="platform_greeting">Hello, %1$s!</string>
 </resources>
