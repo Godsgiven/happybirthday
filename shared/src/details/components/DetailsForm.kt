@@ -117,6 +117,8 @@ internal fun DetailsForm(
             }
         }
         Spacer(Modifier.height(24.dp))
+
+        // TODO: replace with PrimaryButton()
         Button(
             onClick = onShowBirthday,
             enabled = name.isNotBlank() && date != null,
