@@ -83,11 +83,14 @@ Users should be able to share the screen:
    - b. Pushing the button will open the share menu.
    - c. The shared image should not include the share button, the camera icon or the close button.
 
-## Results:
-![Screenshot](docs/IMG_3501.PNG)
-![Screenshot](docs/IMG_3502.PNG)
-![Screenshot](docs/IMG_3503.PNG)
 
+## Screenshots:
+<p align="center">
+<img src="docs/IMG_3501.PNG" width="30%">
+<img src="docs/IMG_3502.PNG" width="30%">
+<img src="docs/IMG_3503.PNG" width="30%">
+</p>
 
 ## Experimental Feature: Video Slideshow
-RP: ![slideshow](https://github.com/Godsgiven/happybirthday/pull/1)
+#### RP: https://github.com/Godsgiven/happybirthday/pull/1
+https://github.com/user-attachments/assets/f6af63dc-88e8-4686-8ea6-97a82e23017e![slideshow](https://github.com/Godsgiven/happybirthday/pull/1)
