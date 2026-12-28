@@ -60,3 +60,11 @@ age should be displayed according to the baby's birthday.
 design).
 - d. Pushing the close button (top left corner) will return to the previous screen.
 [FIGMA](https://www.figma.com/design/YQObKTFziOt9xIR5ySXqIf/Dev-Home-assignment?node-id=1-201&t=2Iqx3bGHYUU7awe2-1)
+
+#### 4. Step: BirthdayScreen Edit picture
+Users should be able to change picture:
+   - a. “Add camera” icon according to screen design.
+   - b. Pushing the icon will prompt you to choose a picture from the gallery or take a photo.
+   - c. After the picture was chosen it should replace the default picture.
+Assumption: For item b, the existing EditPhotoDialog was reused because no specific design was provided.
+In a real-world project, I would request clarification or updated design specifications before proceeding.

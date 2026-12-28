@@ -67,6 +67,7 @@ fun App() {
                         birthday = details.birthday,
                         image = state.image,
                         changingPhoto = state.changingPhoto,
+                        onEditPhoto = { showPhotoOptions = true },
                         onBack = backStack::goBack,
                     )
                 }

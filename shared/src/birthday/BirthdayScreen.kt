@@ -8,9 +8,11 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.runtime.Composable
@@ -40,12 +42,15 @@ import org.bb.happybirthday.resources.back
 import org.bb.happybirthday.resources.bgElephant
 import org.bb.happybirthday.resources.bgFox
 import org.bb.happybirthday.resources.bgPelican
+import org.bb.happybirthday.resources.camera
+import org.bb.happybirthday.resources.edit_face_picture
 import org.bb.happybirthday.resources.nanit
 import org.bb.happybirthday.resources.nanit_logo
 import org.bb.happybirthday.resources.share
 import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
+import kotlin.math.sqrt
 import kotlin.time.Clock
 
 enum class BirthdayScene(val art: DrawableResource, val background: Color, val accent: Color) {
@@ -61,6 +66,7 @@ internal fun BirthdayScreen(
     birthday: Long = 1780000000000,
     image: ImageBitmap? = null,
     changingPhoto: Boolean = false,
+    onEditPhoto: () -> Unit = {},
     onBack: () -> Unit = {},
 ) {
     val birthdayScene = rememberSaveable { BirthdayScene.entries.random() }
@@ -79,6 +85,9 @@ internal fun BirthdayScreen(
         val stroke = diameter * (7f / 228)
         val bottomPadding = maxOf(53.dp, insets.calculateBottomPadding())
         val photoBottom = bottomPadding + 133.dp
+        val pictureCenter = photoBottom + diameter / 2
+        // The center of the badge lies on the centerline of the ring at 45 degrees.
+        val diagonal = (diameter - stroke) / (2f * sqrt(2f))
 
         Box(contentAlignment = Alignment.BottomCenter) {
             BirthdayFaceImage(
@@ -111,6 +120,25 @@ internal fun BirthdayScreen(
                 .padding(start = 4.dp, top = topPadding + 4.dp),
         ) {
             Icon(painterResource(Res.drawable.back), stringResource(Res.string.back), tint = Navy)
+        }
+        // The GB image shouldn't overlap camera button.
+        IconButton(
+            onClick = onEditPhoto,
+            enabled = !changingPhoto,
+            modifier = Modifier
+                .align(Alignment.BottomCenter)
+                .offset(x = diagonal, y = 24.dp - pictureCenter - diagonal)
+                .size(48.dp),
+        ) {
+            Icon(
+                painterResource(Res.drawable.camera),
+                stringResource(Res.string.edit_face_picture),
+                tint = Color.White,
+                modifier = Modifier
+                    .size(36.dp)
+                    .background(birthdayScene.accent, CircleShape)
+                    .padding(start = 9.dp, end = 4.dp, top = 8.dp, bottom = 6.dp),
+            )
         }
 
         Column(
