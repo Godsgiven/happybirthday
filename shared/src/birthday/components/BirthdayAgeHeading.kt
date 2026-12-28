@@ -44,12 +44,15 @@ import org.bb.happybirthday.resources.num7
 import org.bb.happybirthday.resources.num8
 import org.bb.happybirthday.resources.num9
 import org.bb.happybirthday.resources.rightSwirls
+import org.bb.happybirthday.resources.video_age_heading
+import org.bb.happybirthday.resources.video_years
+import org.bb.happybirthday.resources.video_years_months
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 
 @Composable
-fun BirthdayAgeHeading(name: String, age: Age, modifier: Modifier) {
+fun BirthdayAgeHeading(name: String, age: Age, modifier: Modifier, isVideo: Boolean = false) {
     val style = TextStyle(
         color = Navy,
         fontFamily = FontFamily.SansSerif,
@@ -61,14 +64,24 @@ fun BirthdayAgeHeading(name: String, age: Age, modifier: Modifier) {
         textAlign = TextAlign.Center,
     )
     val autoSize = TextAutoSize.StepBased(minFontSize = 12.sp, maxFontSize = style.fontSize)
-    val ageUnit = if (age.inMonths) Res.plurals.age_months else Res.plurals.age_years
+    val heading = if (isVideo) Res.string.video_age_heading else Res.string.birthday_heading
+    val ageLabel = when {
+        age.inMonths -> pluralStringResource(Res.plurals.age_months, age.value)
+        !isVideo || age.remainingMonths == 0 -> pluralStringResource(Res.plurals.age_years, age.value)
+        else -> stringResource(
+            Res.string.video_years_months,
+            pluralStringResource(Res.plurals.video_years, age.value),
+            age.remainingMonths,
+            pluralStringResource(Res.plurals.age_months, age.remainingMonths),
+        )
+    }
     Column(
         modifier,
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
     ) {
         Text(
-            stringResource(Res.string.birthday_heading, name.trim().uppercase()),
+            stringResource(heading, name.trim().uppercase()),
             modifier = Modifier.fillMaxWidth(0.7f),
             style = style,
             maxLines = 2,
@@ -79,7 +92,8 @@ fun BirthdayAgeHeading(name: String, age: Age, modifier: Modifier) {
         AgeNumber(age.value)
         Spacer(Modifier.height(15.dp))
         Text(
-            pluralStringResource(ageUnit, age.value),
+            ageLabel,
+            modifier = if (isVideo) Modifier.fillMaxWidth(0.72f) else Modifier,
             style = style,
             maxLines = 1,
             autoSize = autoSize,

@@ -16,6 +16,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import org.bb.happybirthday.birthday.currentAge
 import org.bb.happybirthday.resources.Res
 import org.bb.happybirthday.resources.error_load_details
 import org.bb.happybirthday.resources.error_load_picture
@@ -29,6 +30,7 @@ internal expect val capturePhoto: (suspend (PlatformFile) -> Boolean)?
 
 internal data class DetailsUiState(
     val details: BirthdayDetails? = null,
+    val photos: List<BirthdayPhoto> = emptyList(),
     val image: ImageBitmap? = null,
     val changingPhoto: Boolean = true,
     val error: StringResource? = null,
@@ -51,7 +53,7 @@ internal class DetailsViewModel(private val store: DetailsStore) : ViewModel() {
                 current.update { it.copy(details = BirthdayDetails()) }
             }
             attempt(Res.string.error_load_picture) {
-                setPortrait(store.loadImage())
+                showPhotos(store.photos())
             }
             current.update { it.copy(changingPhoto = false) }
         }
@@ -65,29 +67,45 @@ internal class DetailsViewModel(private val store: DetailsStore) : ViewModel() {
     fun edit(details: BirthdayDetails) {
         current.update { it.copy(details = details) }
         edits.trySend(details)
+        if (details.birthday != null && current.value.photos.any { it.age == null }) {
+            changePhoto(Res.string.error_save_details) { showPhotos(store.photos()) }
+        }
     }
 
     fun choosePhoto() = changePhoto(Res.string.error_open_picture) {
         val source = FileKit.openFilePicker(FileKitType.Image) ?: return@changePhoto
-        setPortrait(store.saveImage(source))
+        addPhoto(source)
     }
 
     fun takePhoto() = changePhoto(Res.string.error_take_photo) {
         val destination = FileKit.cacheDir / "birthday-camera.jpg"
         try {
-            if (capturePhoto?.invoke(destination) == true) setPortrait(store.saveImage(destination))
+            if (capturePhoto?.invoke(destination) == true) addPhoto(destination)
         } finally {
             destination.delete(mustExist = false)
         }
     }
 
     fun removePhoto() = changePhoto(Res.string.error_remove_picture) {
-        store.removeImage()
-        setPortrait(null)
+        val photos = current.value.photos
+        store.removeImage(photos.lastOrNull() ?: return@changePhoto)
+        showPhotos(photos.dropLast(1))
     }
 
-    private fun setPortrait(photo: ImageBitmap?) {
-        current.update { it.copy(image = photo) }
+    private suspend fun addPhoto(source: PlatformFile) {
+        val age = current.value.details?.birthday?.let(::currentAge)
+        showPhotos(current.value.photos + store.saveImage(source, age))
+    }
+
+    private suspend fun showPhotos(photos: List<BirthdayPhoto>) {
+        val portrait = photos.lastOrNull()?.load()
+        val birthday = current.value.details?.birthday
+        val history = if (birthday != null && photos.any { it.age == null }) {
+            store.fillMissingAges(photos, currentAge(birthday))
+        } else {
+            photos
+        }
+        current.update { it.copy(photos = history, image = portrait) }
     }
 
     private fun changePhoto(message: StringResource, action: suspend () -> Unit) {

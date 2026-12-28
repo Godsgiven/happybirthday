@@ -5,6 +5,7 @@ androidx-lifecycle = "2.11.0"
 kotlinx-coroutines = "1.11.0"
 
 [libraries]
+jcodec = { module = "org.jcodec:jcodec", version = "0.2.5" }
 navigation3-ui = { module = "org.jetbrains.androidx.navigation3:navigation3-ui", version = "1.2.0" }
 filekit-dialogs = { module = "io.github.vinceglb:filekit-dialogs", version = "0.17.1" }
 kotlinx-datetime = { module = "org.jetbrains.kotlinx:kotlinx-datetime", version = "0.7.1" }
