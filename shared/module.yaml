@@ -13,11 +13,14 @@ dependencies:
   - $libs.androidx.lifecycle.viewmodel.compose
   - $libs.androidx.lifecycle.runtime.compose
   - $libs.navigation3.ui
+  - $libs.filekit.dialogs
 
 dependencies@android:
   - $compose.uiTooling
 
 settings:
+  kotlin:
+    serialization: enabled
   compose:
     enabled: true
     resources:
