@@ -4,7 +4,6 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
@@ -97,11 +96,14 @@ internal fun BirthdayScreen(
 
         // Keep the original portrait composition on wide windows. Crop the sides on tall phones.
         Box(
-            Modifier.widthIn(max = maxHeight * (375f / 667)).fillMaxSize()
+            Modifier
+                .widthIn(max = maxHeight * (375f / 667))
+                .fillMaxSize()
                 .drawWithContent {
                     layer.record { this@drawWithContent.drawContent() }
                     drawLayer(layer)
-                }.background(birthdayScene.background),
+                }
+                .background(birthdayScene.background),
             contentAlignment = Alignment.BottomCenter,
         ) {
             BirthdayFaceImage(
@@ -124,6 +126,12 @@ internal fun BirthdayScreen(
                 Modifier
                     .fillMaxSize()
                     .padding(top = topPadding, bottom = photoBottom + diameter),
+            )
+
+            Image(
+                painterResource(Res.drawable.nanit),
+                stringResource(Res.string.nanit_logo),
+                Modifier.padding(bottom = 148.dp)
             )
         }
 
@@ -159,21 +167,13 @@ internal fun BirthdayScreen(
             )
         }
 
-        Column(modifier = Modifier.align(Alignment.BottomCenter)) {
-            Image(
-                painterResource(Res.drawable.nanit),
-                stringResource(Res.string.nanit_logo),
-                Modifier
-                    .align(Alignment.CenterHorizontally)
-                    .padding(bottom = 53.dp)
-            )
-            PrimaryButton(
-                modifier = Modifier
-                    .padding(bottom = 53.dp),
-                enabled = !changingPhoto,
-                image = Res.drawable.share,
-                onClick = share,
-            )
-        }
+        PrimaryButton(
+            modifier = Modifier
+                .align(Alignment.BottomCenter)
+                .padding(bottom = 53.dp),
+            enabled = !changingPhoto,
+            image = Res.drawable.share,
+            onClick = share,
+        )
     }
 }
