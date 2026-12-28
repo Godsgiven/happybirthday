@@ -45,3 +45,18 @@ Users should be able to edit the elements. All elements should be persistent
    a. Name - text
    b. Birthday - date picker
    c. Picture - select from gallery or take a photo
+
+#### 3. Step: BirthdayScreen
+Users should be able to see the birthday screen by pushing the “Show birthday
+screen” button. Birthday screen should follow the design and use the attached UI
+assets. For this screen the design is important. Pay attention to details and
+stick to original design. Font types can be ignored.
+Screen logic:
+- a. The birthday screen has 3 visual options. One should be chosen randomly
+every time you enter the screen.
+- b. Birthdays are shown by months until 1 year and then in years. The correct
+age should be displayed according to the baby's birthday.
+- c. If the name is too long for one line the title will occupy two lines (see screen
+design).
+- d. Pushing the close button (top left corner) will return to the previous screen.
+[FIGMA](https://www.figma.com/design/YQObKTFziOt9xIR5ySXqIf/Dev-Home-assignment?node-id=1-201&t=2Iqx3bGHYUU7awe2-1)
