@@ -29,5 +29,12 @@ Run the project's tests with `./kotlin test`, or `./kotlin test -m <module>` for
 
 ---
 
-Learn more
-about [Kotlin Multiplatform](https://www.jetbrains.com/help/kotlin-multiplatform-dev/get-started.html), [Kotlin Toolchain](https://kotlin-toolchain.org/latest/), [Compose Multiplatform](https://kotlinlang.org/compose-multiplatform/), [Kotlin/Wasm](https://kotl.in/wasm/), [Ktor](https://ktor.io/).
+#### 1. Step: DetailsScreen
+Users should be able to open the app and see the details screen. The UI for this
+   screen is not too important. No need to invest time in it. Screen should include the
+   following elements:
+   - App title
+   - Name
+   - Birthday 
+   - Picture
+   - “Show birthday screen” button (disabled while name & birthday are empty)

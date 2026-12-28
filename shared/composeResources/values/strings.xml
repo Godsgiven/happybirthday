@@ -1,0 +1,14 @@
+<resources>
+    <string name="app_name">HappyBirthday</string>
+    <string name="birthday_title">Happy Birthday!</string>
+    <string name="name_label">Name</string>
+    <string name="name_placeholder">Enter name</string>
+    <string name="birthday_label">Birthday</string>
+    <string name="birthday_placeholder">Select birthday</string>
+    <string name="show_birthday_screen">Show birthday screen</string>
+    <string name="ok">OK</string>
+    <string name="cancel">Cancel</string>
+    <string name="back">Back</string>
+
+    <string name="platform_greeting">Hello, %1$s!</string>
+</resources>
