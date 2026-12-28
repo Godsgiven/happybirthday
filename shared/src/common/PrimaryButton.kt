@@ -22,6 +22,7 @@ import androidx.compose.ui.unit.dp
 import org.bb.happybirthday.resources.Res
 import org.bb.happybirthday.resources.share_the_news
 import org.jetbrains.compose.resources.DrawableResource
+import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 
@@ -31,6 +32,7 @@ fun PrimaryButton(
     enabled: Boolean,
     image: DrawableResource,
     color: Color = Coral,
+    label: StringResource = Res.string.share_the_news,
     onClick: () -> Unit
 ) {
     Row(
@@ -44,7 +46,7 @@ fun PrimaryButton(
     ) {
         Spacer(Modifier.width(21.dp))
         Text(
-            stringResource(Res.string.share_the_news),
+            stringResource(label),
             style = MaterialTheme.typography.bodyLarge,
             color = Color.White,
         )

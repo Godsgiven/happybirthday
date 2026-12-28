@@ -66,6 +66,7 @@ fun App() {
                         name = details.name,
                         birthday = details.birthday,
                         image = state.image,
+                        photos = state.photos,
                         changingPhoto = state.changingPhoto,
                         onEditPhoto = { showPhotoOptions = true },
                         onBack = backStack::goBack,
@@ -76,7 +77,7 @@ fun App() {
         )
         if (showPhotoOptions) {
             EditPhotoDialog(
-                hasImage = state.image != null,
+                photoCount = state.photos.size,
                 onChoose = model::choosePhoto,
                 onCapture = if (capturePhoto != null) model::takePhoto else null,
                 onRemove = model::removePhoto,

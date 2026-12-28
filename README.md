@@ -74,3 +74,6 @@ Users should be able to share the screen:
    - a. Add the “Share the news” button.
    - b. Pushing the button will open the share menu.
    - c. The shared image should not include the share button, the camera icon or the close button.
+
+#### Extra Step: Share Video Slideshow
+Example: [BirthdayVideo.mp4](BirthdayVideo.mp4)

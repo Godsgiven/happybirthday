@@ -9,19 +9,28 @@ import io.github.vinceglb.filekit.delete
 import io.github.vinceglb.filekit.div
 import io.github.vinceglb.filekit.exists
 import io.github.vinceglb.filekit.filesDir
+import io.github.vinceglb.filekit.list
+import io.github.vinceglb.filekit.name
 import io.github.vinceglb.filekit.readBytes
 import io.github.vinceglb.filekit.readString
 import io.github.vinceglb.filekit.write
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
 import kotlinx.coroutines.withContext
+import org.bb.happybirthday.birthday.Age
 import org.jetbrains.compose.resources.decodeToImageBitmap
 
 internal data class BirthdayDetails(val name: String = "", val birthday: Long? = null)
 
+internal data class BirthdayPhoto(val file: PlatformFile, val sequence: Long, val age: Age?) {
+    suspend fun load(): ImageBitmap = withContext(Dispatchers.IO) {
+        file.readBytes().decodeToImageBitmap()
+    }
+}
+
 internal class DetailsStore(private val directory: PlatformFile = FileKit.filesDir) {
     private val details = directory / "birthday.txt"
-    private val image = directory / "image.jpg"
+    private val photoName = Regex("""photo-(\d+)-(?:(\d+)m|pending|\d{4}-\d{2}-\d{2})\.jpg""")
 
     suspend fun loadDetails(): BirthdayDetails = withContext(Dispatchers.IO) {
         if (!details.exists()) return@withContext BirthdayDetails()
@@ -35,18 +44,41 @@ internal class DetailsStore(private val directory: PlatformFile = FileKit.filesD
         replace(details, "birthday.tmp", text.encodeToByteArray())
     }
 
-    suspend fun loadImage(): ImageBitmap? = withContext(Dispatchers.IO) {
-        if (image.exists()) image.readBytes().decodeToImageBitmap() else null
+    // Storing the age in the filename commits the image and its age in one atomic move.
+    private fun photoFile(sequence: Long, age: Age?): PlatformFile {
+        val label = age?.let { "${it.totalMonths}m" } ?: "pending"
+        return directory / "photo-$sequence-$label.jpg"
     }
 
-    suspend fun saveImage(source: PlatformFile): ImageBitmap = withContext(Dispatchers.IO) {
+    suspend fun photos(): List<BirthdayPhoto> = withContext(Dispatchers.IO) {
+        if (!directory.exists()) return@withContext emptyList()
+        directory.list().mapNotNull { file ->
+            if (file.name == "image.jpg") return@mapNotNull BirthdayPhoto(file, 0, null)
+            val (number, months) = photoName.matchEntire(file.name)?.destructured ?: return@mapNotNull null
+            BirthdayPhoto(file, number.toLong(), months.toIntOrNull()?.let(Age::fromMonths))
+        }.sortedBy { it.sequence }
+    }
+
+    // Older versions and photos chosen before the birthday was entered lack a saved age.
+    suspend fun fillMissingAges(photos: List<BirthdayPhoto>, age: Age): List<BirthdayPhoto> =
+        withContext(Dispatchers.IO) {
+            photos.map { photo ->
+                if (photo.age != null) return@map photo
+                val target = photoFile(photo.sequence, age)
+                photo.file.atomicMove(target)
+                photo.copy(file = target, age = age)
+            }
+        }
+
+    suspend fun saveImage(source: PlatformFile, age: Age?): BirthdayPhoto = withContext(Dispatchers.IO) {
         val jpeg = FileKit.compressImage(source, quality = 90, maxWidth = 768, maxHeight = 768)
-        val bitmap = jpeg.decodeToImageBitmap()
-        replace(image, "image.tmp", jpeg)
-        bitmap
+        val next = (photos().lastOrNull()?.sequence ?: 0) + 1
+        val file = photoFile(next, age)
+        replace(file, "image.tmp", jpeg)
+        BirthdayPhoto(file, next, age)
     }
 
-    suspend fun removeImage() = image.delete(mustExist = false)
+    suspend fun removeImage(photo: BirthdayPhoto) = photo.file.delete(mustExist = false)
 
     private suspend fun replace(target: PlatformFile, tempName: String, bytes: ByteArray) {
         val temp = directory / tempName

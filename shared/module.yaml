@@ -16,6 +16,12 @@ dependencies:
   - $libs.filekit.dialogs
   - $libs.kotlinx.datetime
 
+aliases:
+  - jvmAndAndroid: [jvm, android]
+
+dependencies@jvmAndAndroid:
+  - $libs.jcodec
+
 dependencies@android:
   - $compose.uiTooling
 
