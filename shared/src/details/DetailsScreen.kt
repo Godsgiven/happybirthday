@@ -11,15 +11,24 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeContentPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.DatePickerDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.rememberDatePickerState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import org.bb.happybirthday.common.Plum
+import org.bb.happybirthday.details.components.DateDialog
 import org.bb.happybirthday.details.components.DetailsForm
 import org.bb.happybirthday.details.components.DetailsImage
 import org.bb.happybirthday.resources.Res
@@ -30,7 +39,16 @@ import org.jetbrains.compose.resources.stringResource
 @Composable
 internal fun DetailsScreen(
     state: DetailsUiState,
+    onEdit: (BirthdayDetails) -> Unit,
+    onEditPhoto: () -> Unit,
+    onShowBirthday: () -> Unit,
 ) {
+    val details = state.details ?: return
+    var showDatePicker by rememberSaveable { mutableStateOf(false) }
+    val focusManager = LocalFocusManager.current
+    val datePickerState = rememberDatePickerState(initialSelectedDateMillis = details.birthday)
+    val dateFormatter = remember { DatePickerDefaults.dateFormatter() }
+
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -52,16 +70,32 @@ internal fun DetailsScreen(
         DetailsImage(
             bitmap = state.image,
             busy = state.changingPhoto,
-            onEdit = {},
+            onEdit = onEditPhoto,
         )
         Spacer(Modifier.height(15.dp))
         DetailsForm(
-            name = "name",
-            onNameChange = { },
-            date = "date",
+            name = details.name,
+            onNameChange = { onEdit(details.copy(name = it)) },
+            date = dateFormatter.formatDate(details.birthday, datePickerState.locale),
             onChooseDate = {
+                focusManager.clearFocus()
+                datePickerState.selectedDateMillis = details.birthday
+                details.birthday?.let { datePickerState.displayedMonthMillis = it }
+                showDatePicker = true
             },
             onShowBirthday = {
+                focusManager.clearFocus()
+                onShowBirthday()
+            },
+        )
+    }
+    if (showDatePicker) {
+        DateDialog(
+            state = datePickerState,
+            onDismiss = { showDatePicker = false },
+            onConfirm = {
+                onEdit(details.copy(birthday = it))
+                showDatePicker = false
             },
         )
     }

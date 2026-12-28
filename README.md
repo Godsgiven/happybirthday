@@ -38,3 +38,10 @@ Users should be able to open the app and see the details screen. The UI for this
    - Birthday 
    - Picture
    - “Show birthday screen” button (disabled while name & birthday are empty)
+
+#### 2. Step: DetailsScreen Edits, Store
+Users should be able to edit the elements. All elements should be persistent
+   between app launches:
+   a. Name - text
+   b. Birthday - date picker
+   c. Picture - select from gallery or take a photo

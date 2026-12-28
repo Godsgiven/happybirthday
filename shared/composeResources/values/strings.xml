@@ -10,5 +10,19 @@
     <string name="cancel">Cancel</string>
     <string name="back">Back</string>
 
+    <string name="face_picture">Face picture</string>
+    <string name="edit_face_picture">Edit face picture</string>
+    <string name="choose_from_gallery">Choose from gallery</string>
+    <string name="take_photo">Take a photo</string>
+    <string name="remove_picture">Remove picture</string>
+    <string name="baby_photo">Baby photo</string>
+
+    <string name="error_load_details">Couldn’t load the birthday details.</string>
+    <string name="error_load_picture">Couldn’t load the face picture.</string>
+    <string name="error_save_details">Couldn’t save the birthday details.</string>
+    <string name="error_open_picture">Couldn’t open that picture. Try another image.</string>
+    <string name="error_take_photo">Couldn’t take a photo. Check camera access and try again.</string>
+    <string name="error_remove_picture">Couldn’t remove the face picture.</string>
+
     <string name="platform_greeting">Hello, %1$s!</string>
 </resources>

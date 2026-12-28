@@ -7,8 +7,8 @@
 	objects = {
 
 /* Begin PBXFileReference section */
+		A49CFD63DEA202D2D91DB9D3 /* HappyBirthday.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = HappyBirthday.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		B5CA0C6D31B66EF4CF7614F8 /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.info; name = Info.plist; path = src/Info.plist; sourceTree = "<group>"; };
-		A49CFD63DEA202D2D91DB9D3 /* HappyBirthday.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "HappyBirthday.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -26,6 +26,10 @@
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
 				6066B733DC5AD5C2ECF12116 /* PBXFileSystemSynchronizedBuildFileExceptionSet */,
+			);
+			explicitFileTypes = {
+			};
+			explicitFolders = (
 			);
 			path = src;
 			sourceTree = SOURCE_ROOT;
@@ -147,15 +151,15 @@
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = "";
+				DEVELOPMENT_TEAM = BGKKM5373U;
 				ENABLE_PREVIEWS = YES;
 				INFOPLIST_FILE = src/Info.plist;
 				KOTLIN_CLI_WRAPPER_PATH = "$(SRCROOT)/../kotlin";
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks";
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = "org.bb.happybirthday";
+				PRODUCT_BUNDLE_IDENTIFIER = org.bb.happybirthday;
 				PRODUCT_MODULE_NAME = app;
-				PRODUCT_NAME = "HappyBirthday";
+				PRODUCT_NAME = HappyBirthday;
 				SDKROOT = iphoneos;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
@@ -182,9 +186,9 @@
 				KOTLIN_CLI_WRAPPER_PATH = "$(SRCROOT)/../kotlin";
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks";
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = "org.bb.happybirthday";
+				PRODUCT_BUNDLE_IDENTIFIER = org.bb.happybirthday;
 				PRODUCT_MODULE_NAME = app;
-				PRODUCT_NAME = "HappyBirthday";
+				PRODUCT_NAME = HappyBirthday;
 				SDKROOT = iphoneos;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;

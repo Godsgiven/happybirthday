@@ -6,6 +6,7 @@ dependencies:
   - $compose.preview
   - $libs.kotlinx.coroutines.swing
   - $libs.logback.classic
+  - io.github.vinceglb:filekit-core:0.17.1
 
 settings:
   compose: enabled
