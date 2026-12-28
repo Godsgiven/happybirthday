@@ -1,6 +1,6 @@
-# Kotlin Multiplatform project
+# KMP
 
-This project is targeting Android, iOS, Desktop (fast UI development with Compose Hot Reload), built with
+This CMP project is targeting Android, iOS, Desktop (fast UI development with Compose Hot Reload), built with
 the [Kotlin Toolchain](https://kotlin-toolchain.org/latest/).
 
 - [/androidApp](./androidApp) contains the Android application.
@@ -28,6 +28,14 @@ Run each module from the command line:
 Run the project's tests with `./kotlin test`, or `./kotlin test -m <module>` for a single module.
 
 ---
+
+# Happy Birthday App
+
+At Nanit we like to add fun features for our users. One such feature is a baby’s birthday
+screen. We will use the same assets for this assignment to build a simple app that shows baby
+birthday screens according to input.
+
+## Specifications:
 
 #### 1. Step: DetailsScreen
 Users should be able to open the app and see the details screen. The UI for this
@@ -74,3 +82,12 @@ Users should be able to share the screen:
    - a. Add the “Share the news” button.
    - b. Pushing the button will open the share menu.
    - c. The shared image should not include the share button, the camera icon or the close button.
+
+## Results:
+![Screenshot](docs/IMG_3501.PNG)
+![Screenshot](docs/IMG_3502.PNG)
+![Screenshot](docs/IMG_3503.PNG)
+
+
+## Experimental Feature: Video Slideshow
+RP: ![slideshow](https://github.com/Godsgiven/happybirthday/pull/1)
