@@ -14,7 +14,6 @@ import androidx.compose.ui.graphics.layer.GraphicsLayer
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 import org.bb.happybirthday.resources.Res
-import org.bb.happybirthday.resources.birthday_card_filename
 import org.bb.happybirthday.resources.error_share_picture
 import org.bb.happybirthday.resources.ok
 import org.jetbrains.compose.resources.stringResource
@@ -26,7 +25,7 @@ internal fun rememberShareAction(layer: GraphicsLayer): () -> Unit {
     val scope = rememberCoroutineScope()
     var sharing by remember { mutableStateOf(false) }
     var failed by remember { mutableStateOf(false) }
-    val filename = stringResource(Res.string.birthday_card_filename)
+    val filename = "BirthdayCard" // TODO: add date
     if (failed) {
         AlertDialog(
             onDismissRequest = { failed = false },

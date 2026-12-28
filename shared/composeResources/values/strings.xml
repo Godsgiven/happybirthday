@@ -29,9 +29,6 @@
     </plurals>
     <string name="share_the_news">Share the news</string>
 
-    <!-- Suggested filename without the extension. Use only characters valid in a filename. -->
-    <string name="birthday_card_filename">birthday</string>
-
     <string name="error_load_details">Couldn’t load the birthday details.</string>
     <string name="error_load_picture">Couldn’t load the face picture.</string>
     <string name="error_save_details">Couldn’t save the birthday details.</string>
